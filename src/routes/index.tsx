@@ -4,9 +4,9 @@ import { Hero } from "@/components/site/Hero";
 import { Footer } from "@/components/site/Footer";
 import { WhatIsSlang, ProductTour, ConnectSection } from "@/components/site/Sections";
 
-const title = "Slang: Every customer conversation, in one place";
+const title = "Slang Chat: live chat and customer communication platform";
 const description =
-  "Slang is a customer communication platform bringing website chat, customer context and team workflows into one workspace.";
+  "Slang Chat brings website live chat, customer context and team workflows into one workspace. Every customer conversation, in one place.";
 const url = "https://slang-intro.vercel.app/";
 
 export const Route = createFileRoute("/")({

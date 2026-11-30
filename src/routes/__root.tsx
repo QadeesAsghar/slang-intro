@@ -17,7 +17,11 @@ import { ThemeToggle } from "../components/site/ThemeToggle";
 import { ParticleField } from "../components/site/ParticleField";
 
 const SITE_URL = "https://slang-intro.vercel.app";
-const SHARE_IMAGE = `${SITE_URL}/favicon.png`;
+const SHARE_IMAGE = `${SITE_URL}/og-image.png`;
+const LOGO = `${SITE_URL}/favicon.png`;
+const BRAND = "Slang Chat";
+const BRAND_DESCRIPTION =
+  "Slang Chat is a customer communication platform: website live chat, customer context and team workflows in one workspace.";
 
 // Same URLs as Sections.tsx's `socialLinks` (kept as plain strings here,
 // not imported from there, so the root route (loaded on every page)
@@ -100,11 +104,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Slang" },
-      { name: "description", content: "Customer communication platform." },
+      { title: BRAND },
+      { name: "description", content: BRAND_DESCRIPTION },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "Slang" },
+      { property: "og:site_name", content: BRAND },
       { property: "og:image", content: SHARE_IMAGE },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      {
+        property: "og:image:alt",
+        content: "Slang Chat: every customer conversation, in one place",
+      },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: SHARE_IMAGE },
       { name: "robots", content: "index, follow" },
@@ -113,11 +123,38 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         "script:ld+json": {
           "@context": "https://schema.org",
-          "@type": "Organization",
-          name: "Slang",
-          url: SITE_URL,
-          logo: SHARE_IMAGE,
-          sameAs: SAME_AS,
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": `${SITE_URL}/#organization`,
+              name: BRAND,
+              alternateName: "Slang",
+              url: SITE_URL,
+              logo: LOGO,
+              sameAs: SAME_AS,
+            },
+            {
+              "@type": "WebSite",
+              "@id": `${SITE_URL}/#website`,
+              name: BRAND,
+              alternateName: "Slang",
+              url: `${SITE_URL}/`,
+              publisher: { "@id": `${SITE_URL}/#organization` },
+            },
+            {
+              "@type": "SoftwareApplication",
+              "@id": `${SITE_URL}/#software`,
+              name: BRAND,
+              alternateName: "Slang",
+              description: BRAND_DESCRIPTION,
+              applicationCategory: "BusinessApplication",
+              applicationSubCategory: "Live chat and customer communication",
+              operatingSystem: "Web",
+              url: `${SITE_URL}/`,
+              image: SHARE_IMAGE,
+              publisher: { "@id": `${SITE_URL}/#organization` },
+            },
+          ],
         },
       },
     ],

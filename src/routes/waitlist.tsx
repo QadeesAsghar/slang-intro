@@ -3,9 +3,9 @@ import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { WaitlistSection } from "@/components/site/WaitlistSection";
 
-const title = "Join the Slang waitlist";
+const title = "Join the Slang Chat waitlist";
 const description =
-  "Slang is a customer communication platform. Leave your email and we'll notify you the moment your workspace is ready.";
+  "Slang Chat is a live chat and customer communication platform. Leave your email and we'll notify you the moment your workspace is ready.";
 const url = "https://slang-intro.vercel.app/waitlist";
 
 export const Route = createFileRoute("/waitlist")({

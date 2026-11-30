@@ -10,7 +10,7 @@ export function Footer() {
         </div>
 
         <p className="text-sm text-muted-foreground">
-          Customer communication platform. {new Date().getFullYear()} Slang.
+          Slang Chat, the customer communication platform. {new Date().getFullYear()} Slang.
         </p>
 
         <ul className="flex items-center gap-4">

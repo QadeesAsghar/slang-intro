@@ -8,7 +8,10 @@ export default defineEventHandler(async (event) => {
     const waitlist = await getWaitlist();
     await waitlist.estimatedDocumentCount();
     return { ok: true, powDifficulty: CONFIG.powDifficulty };
-  } catch {
+  } catch (err) {
+    // Log the cause (message only, never the connection string) so a 503 here
+    // shows up in Vercel's runtime logs as e.g. a paused cluster or bad auth.
+    console.error("[waitlist] health check failed:", err instanceof Error ? err.message : err);
     setResponseStatus(event, 503);
     return { ok: false };
   }

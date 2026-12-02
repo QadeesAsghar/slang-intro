@@ -53,7 +53,7 @@ export function Hero() {
         <div className="mx-auto max-w-3xl text-center">
           <RevealText
             as="h1"
-            text="Slang Chat: every customer conversation, in one place."
+            text="Every customer conversation, in one place."
             className="text-4xl leading-[1.05] font-semibold text-balance sm:text-5xl lg:text-6xl"
             stagger={55}
           />
@@ -65,8 +65,8 @@ export function Hero() {
               transition: "opacity .8s ease .4s, transform .8s cubic-bezier(.16,1,.3,1) .4s",
             }}
           >
-            Slang Chat is a customer communication platform. Live chat on your website, customer
-            context, team workflows and analytics, running as one system.
+            Slang is a customer communication platform. Live chat on your website, customer context,
+            team workflows and analytics, running as one system.
           </p>
           <div
             className="mt-9 flex flex-wrap items-center justify-center gap-3"

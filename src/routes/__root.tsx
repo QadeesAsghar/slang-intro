@@ -19,9 +19,13 @@ import { ParticleField } from "../components/site/ParticleField";
 const SITE_URL = "https://slang-intro.vercel.app";
 const SHARE_IMAGE = `${SITE_URL}/og-image.png`;
 const LOGO = `${SITE_URL}/favicon.png`;
-const BRAND = "Slang Chat";
+// The brand is "Slang". "Slang Chat" is a name people also search for (and
+// the Instagram handle), so it is declared as an alternateName in JSON-LD
+// rather than shown on the page.
+const BRAND = "Slang";
+const BRAND_ALT = "Slang Chat";
 const BRAND_DESCRIPTION =
-  "Slang Chat is a customer communication platform: website live chat, customer context and team workflows in one workspace.";
+  "Slang is a simple customer communication platform: website live chat, customer context and team workflows in one place.";
 
 // Same URLs as Sections.tsx's `socialLinks` (kept as plain strings here,
 // not imported from there, so the root route (loaded on every page)
@@ -113,7 +117,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:image:height", content: "630" },
       {
         property: "og:image:alt",
-        content: "Slang Chat: every customer conversation, in one place",
+        content: "Slang: every customer conversation, in one place",
       },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: SHARE_IMAGE },
@@ -128,7 +132,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               "@type": "Organization",
               "@id": `${SITE_URL}/#organization`,
               name: BRAND,
-              alternateName: "Slang",
+              alternateName: BRAND_ALT,
               url: SITE_URL,
               logo: LOGO,
               sameAs: SAME_AS,
@@ -137,7 +141,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               "@type": "WebSite",
               "@id": `${SITE_URL}/#website`,
               name: BRAND,
-              alternateName: "Slang",
+              alternateName: BRAND_ALT,
               url: `${SITE_URL}/`,
               publisher: { "@id": `${SITE_URL}/#organization` },
             },
@@ -145,7 +149,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               "@type": "SoftwareApplication",
               "@id": `${SITE_URL}/#software`,
               name: BRAND,
-              alternateName: "Slang",
+              alternateName: BRAND_ALT,
               description: BRAND_DESCRIPTION,
               applicationCategory: "BusinessApplication",
               applicationSubCategory: "Live chat and customer communication",

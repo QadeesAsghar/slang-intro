@@ -30,6 +30,19 @@ export interface WaitlistDoc {
   userAgent?: string | undefined;
   locale?: string | undefined;
   timeZone?: string | undefined;
+  /*
+   * Outcome of the welcome email for this signup. Absent on signups made
+   * before this field existed, so "absent" means unknown, not "not sent".
+   */
+  welcomeEmail?: WelcomeEmailRecord | undefined;
+}
+
+export interface WelcomeEmailRecord {
+  status: "sent" | "failed";
+  at: Date;
+  provider?: "smtp" | "resend" | undefined;
+  messageId?: string | undefined;
+  error?: string | undefined;
 }
 
 let connecting: Promise<MongoClient> | null = null;

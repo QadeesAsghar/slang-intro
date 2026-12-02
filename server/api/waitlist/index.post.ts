@@ -6,7 +6,7 @@ import {
   setResponseHeader,
   setResponseStatus,
 } from "h3";
-import { getWaitlist } from "../../../src/lib/waitlist/db";
+import { getWaitlist, type WelcomeEmailRecord } from "../../../src/lib/waitlist/db";
 import { sendWelcomeEmail } from "../../../src/lib/waitlist/email";
 import {
   createLimiter,
@@ -158,7 +158,7 @@ export default defineEventHandler(async (event) => {
   const now = new Date();
 
   try {
-    await waitlist.insertOne({
+    const inserted = await waitlist.insertOne({
       email: parsed.email,
       emailKey: parsed.emailKey,
       domain: parsed.domain,
@@ -175,11 +175,32 @@ export default defineEventHandler(async (event) => {
     });
 
     // Dispatch welcome email via configured SMTP (Gmail/Outlook) or Resend
+    let welcomeEmail: WelcomeEmailRecord;
     try {
-      await sendWelcomeEmail(parsed.email);
+      const result = await sendWelcomeEmail(parsed.email);
+      welcomeEmail = result.ok
+        ? { status: "sent", at: new Date(), provider: result.provider, messageId: result.id }
+        : { status: "failed", at: new Date(), error: trim(result.error, 300) };
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      console.error("[waitlist] welcome email dispatch error:", message);
+      welcomeEmail = { status: "failed", at: new Date(), error: trim(message, 300) };
+    }
+
+    /*
+     * Record the outcome on the signup so a later one-off send can target
+     * exactly the people who never got the email. Best effort: the signup is
+     * already saved, so a failure here is logged and the request still
+     * succeeds.
+     */
+    try {
+      await waitlist.updateOne(
+        { _id: inserted.insertedId },
+        { $set: { welcomeEmail, updatedAt: welcomeEmail.at } },
+      );
     } catch (err) {
       console.error(
-        "[waitlist] welcome email dispatch error:",
+        "[waitlist] could not record welcome email status:",
         err instanceof Error ? err.message : err,
       );
     }
